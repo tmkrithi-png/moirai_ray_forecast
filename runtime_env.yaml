@@ -1,0 +1,13 @@
+working_dir: /Users/kmanickavasakam/moirai_ray_forecast
+# Ray Job runtime environment for moirai-ray-forecast
+# Submit with:
+# ray job submit --address http://127.0.0.1:8265 \
+#   --runtime-env runtime_env.yaml \
+#   -- python -m moirai_ray_forecast.ray_pipeline --address auto --input /abs/path/input.csv --output /abs/path/out.csv --model-dir /abs/path/models
+
+pip:
+  - "torch>=2.2"
+  - "transformers>=4.40"
+  - "huggingface_hub>=0.24"
+  - "ray[data]"
+  - "uni2ts @ git+https://github.com/SalesforceAIResearch/uni2ts.git"

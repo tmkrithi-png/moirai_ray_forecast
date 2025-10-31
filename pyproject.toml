@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "moirai-ray-forecast"
+version = "0.1.0"
+description = "Moirai 2.0 forecasting with optional Ray Data pipeline."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+  { name = "Your Name" }
+]
+dependencies = [
+  "torch>=2.2",
+  "transformers>=4.40",
+  "huggingface_hub>=0.24.0",
+  "uni2ts @ git+https://github.com/SalesforceAIResearch/uni2ts.git",
+  "ray[data]>=2.35",
+]
+
+[project.scripts]
+moirai-download = "moirai_ray_forecast.download_moirai:main"
+moirai-run = "moirai_ray_forecast.moirai_run:main"
+moirai-ray = "moirai_ray_forecast.ray_pipeline:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
